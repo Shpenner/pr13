@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:pr13.Elements"
-             mc:Ignorable="d" 
              mc:Ignorable="d" MouseDoubleClick="DeleteMessage">
     <Grid Height="69" Background="Black" Margin="5">
         <Border CornerRadius="15" Width="30" Height="30" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Top">
