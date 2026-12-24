@@ -1,29 +1,15 @@
 ﻿using pr13.Classes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace pr13.Elements
 {
-    /// <summary>
-    /// Логика взаимодействия для Messages.xaml
-    /// </summary>
     public partial class Messages : UserControl
     {
         public MessagesContext ThisMessage;
 
-        public Messages(Classes.MessagesContext messages)
+        public Messages(MessagesContext messages)
         {
             InitializeComponent();
             ThisMessage = messages;
@@ -31,11 +17,49 @@ namespace pr13.Elements
             Date.Text = messages.Create.ToString("dd.MM.yyyy");
         }
 
-        private void DeleteMessage(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void EditMessage(object sender, RoutedEventArgs e)
         {
+            if (Editor.Visibility == Visibility.Collapsed)
+            {
+                Editor.Text = ThisMessage.Message;
+                Message.Visibility = Visibility.Collapsed;
+                Editor.Visibility = Visibility.Visible;
+                CancelButton.Visibility = Visibility.Visible;
+                EditButton.Content = "Сохранить";
+                Editor.Focus();
+                Editor.SelectAll();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(Editor.Text))
+            {
+                MessageBox.Show("Введите текст сообщения.");
+                return;
+            }
+
+            ThisMessage.Message = Editor.Text.Trim();
+            Message.Text = ThisMessage.Message;
+            CloseEdit();
+        }
+
+        private void CancelEdit(object sender, RoutedEventArgs e)
+        {
+            CloseEdit();
+        }
+
+        private void CloseEdit()
+        {
+            Editor.Visibility = Visibility.Collapsed;
+            CancelButton.Visibility = Visibility.Collapsed;
+            Message.Visibility = Visibility.Visible;
+            EditButton.Content = "Изменить";
+        }
+
+        private void DeleteMessage(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ClickCount != 2) return;
             ThisMessage.Delete();
             MainWindow.mainWindow.parentMessage.Children.Remove(this);
         }
     }
-
 }

@@ -16,9 +16,6 @@ using System.Windows.Shapes;
 
 namespace pr13
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
 
@@ -45,7 +42,7 @@ namespace pr13
         public void SelectUser(Models.Users User)
         {
             if (User != null)
-                IdSelectUser = usersContext.AllUsers.FindIndex(x => x == User);
+                IdSelectUser = User.Id;
             parentMessage.Children.Clear();
             foreach (MessagesContext Messages in MessagesContext.AllMessages.FindAll(x => x.IdUser == IdSelectUser))
                 parentMessage.Children.Add(new Elements.Messages(Messages));
@@ -56,8 +53,8 @@ namespace pr13
         {
             if (e.Key == System.Windows.Input.Key.Enter)
             {
-                if (IdSelectUser == -1) return;
-                MessagesContext newMessages = new MessagesContext(Message.Text, DateTime.Now, IdSelectUser);
+                if (IdSelectUser == -1 || string.IsNullOrWhiteSpace(Message.Text)) return;
+                MessagesContext newMessages = new MessagesContext(Message.Text.Trim(), DateTime.Now, IdSelectUser);
                 newMessages.Save();
                 Message.Text = "";
                 SelectUser(null);
